@@ -6,11 +6,11 @@ Treat query atoms as shared read state and mutations as actions owned by an init
 
 `RegistryProvider` creates its registry on first render; later option changes do not rebuild it. Provider unmount schedules disposal after a short grace period, while moving or keying the provider changes the cache boundary. Place one provider around the application subtree that should share client state; nested or route-local providers create separate caches.
 
-The registry stores nodes, values, subscriptions, idle timers, and finalizers. An Atom runtime supplies Effect services, and `Atom.context({ memoMap })` lets several runtimes share layer construction. Create neither a registry nor a memo map per query or render. Keep request-specific authentication out of a process-global server memo map.
+The registry stores nodes, values, subscriptions, idle timers, and finalizers. An Atom runtime supplies Effect services. The default `Atom.runtime` and a custom `Atom.context()` each build a memo map per registry. Passing a concrete `Layer.MemoMap` to `Atom.context({ memoMap })` shares service instances across registries. Use that form only when those registries intentionally share service lifetimes.
 
 ## Stable identity and families
 
-Export fixed queries directly. Use `Atom.family` when a parameter selects the resource. Prefer a primitive family argument; give object keys deliberate Effect `Equal`/`Hash` semantics or reuse the same object. Calling a family with a stable primitive during render already returns its stable member; an extra `useMemo` does not improve identity.
+Export fixed queries directly. Use `Atom.family` when a parameter selects the resource. Prefer a scalar resource ID. For compound keys, immutable plain objects and arrays compare structurally in Effect 4.2. Calling a family with a stable primitive during render already returns its stable member; an extra `useMemo` does not improve identity.
 
 ## Three independent clocks
 

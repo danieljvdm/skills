@@ -54,7 +54,7 @@ Use the smallest spawner operation that matches the contract:
 - `spawn` plus a scoped process handle for streaming, interactive, or exit-code-sensitive work;
 - `ChildProcess.pipeTo` for a real pipeline without invoking a shell.
 
-When using `spawn`, consume stdout/stderr without deadlocking, inspect `handle.exitCode`, and wrap the whole process lifetime in `Effect.scoped`. Map platform failures once into an operation-specific error; do not expose a generic subprocess error throughout the application.
+When using `spawn`, consume stdout/stderr without deadlocking, inspect `handle.exitStatus` when callers need to distinguish a numeric exit code from a terminating signal, and wrap the whole process lifetime in `Effect.scoped`. Map platform failures once into an operation-specific error; do not expose a generic subprocess error throughout the application.
 
 ## Keep the runtime choice at the edge
 

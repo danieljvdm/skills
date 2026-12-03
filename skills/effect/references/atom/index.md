@@ -1,6 +1,6 @@
 # Effect Atom state
 
-Effect Atom owns shared client state and server data in an Effect application. React renders results and dispatches actions. Keep workflows, optimistic updates, and cross-query invalidation in Effect; keep view-local state in React.
+Effect Atom owns shared client state and server data in a React application using `@effect/atom-react`. React renders results and dispatches actions. Keep workflows, optimistic updates, and cross-query invalidation in Effect; keep view-local state in React.
 
 Read the repository's Effect instructions and inspect installed declarations for the APIs being changed. Preserve existing runtime and registry ownership.
 

@@ -14,7 +14,7 @@ Trace the affected queries and mutations through their `RegistryProvider`, runti
 
 ## Build one Atom API service
 
-Create one module-scoped runtime factory and one `AtomHttpApi.Service`. Share a memo map when multiple client services must reuse layers.
+Define a module-scoped `AtomHttpApi.Service` for the contract. Its default factory, `Atom.runtime`, shares layers and mutation invalidation among clients in the same registry. Pass one custom `Atom.context()` to those clients if the application needs its own global layers.
 
 ```ts
 import { Effect, Layer } from "effect";
@@ -33,20 +33,14 @@ export const AuthenticateClient = HttpApiMiddleware.layerClient(
 
 const ApiHttpClient = Layer.mergeAll(FetchHttpClient.layer, AuthenticateClient);
 
-export const appRuntime = Atom.context({
-  memoMap: Layer.makeMemoMapUnsafe(),
-});
-
-export const ApiClient = AtomHttpApi.Service()("ApiClient", {
+export class ApiClient extends AtomHttpApi.Service<ApiClient>()("ApiClient", {
   api: ApplicationApi,
   httpClient: ApiHttpClient,
-  runtime: appRuntime,
-  baseUrl: "/api",
   transformClient: (client) =>
     HttpClient.mapRequest(client, (request) =>
       HttpClientRequest.setHeader(request, "x-request-id", requestId()),
     ),
-});
+}) {}
 ```
 
 Define the runtime, service, key constructors, queries, and mutations outside React renders. Keep browser-only identity access behind the client boundary. When contract middleware sets `requiredForClient`, satisfy it with `HttpApiMiddleware.layerClient` in the `httpClient` layer. Reserve `transformClient` for transport-wide behavior such as correlation headers, base URL changes, tracing, or retries; do not bypass declared API security with an unrelated raw header transform.
@@ -62,19 +56,21 @@ export const projectKeys = {
 export const projectAtom = Atom.family((projectId: ProjectId) =>
   ApiClient.query("projects", "getProject", {
     params: { projectId },
+    staleTime: "30 seconds",
     timeToLive: "5 minutes",
     reactivityKeys: projectKeys.project(projectId),
-  }).pipe(Atom.swr({ staleTime: "30 seconds", revalidateOnMount: true })),
+  }),
 );
 ```
 
-`query(group, endpoint, request)` returns an `Atom<AsyncResult<...>>`. The service memoizes encoded request keys internally; a public `Atom.family` still expresses domain ownership and cache policy through a stable scalar or Effect `Hash`/`Equal` key.
+`query(group, endpoint, request)` returns an `Atom<AsyncResult<...>>`. The service memoizes the request and query options using Effect equality. A public family like `projectAtom(id)` gives callers one place to choose those options.
 
 Query options have distinct jobs:
 
-- `timeToLive` controls idle registry retention;
-- `reactivityKeys` registers invalidation subscriptions;
-- `serializationKey` enables decoded-only hydration serialization and is not the runtime cache key;
+- `staleTime` enables stale-while-revalidate on mount and lets a fresh hydrated success satisfy the initial read. For a custom focus signal or mount policy, configure freshness once in an explicit `Atom.swr` wrapper.
+- `timeToLive` controls idle registry retention.
+- `reactivityKeys` registers invalidation subscriptions.
+- `serializationKey` gives a decoded-only query a hydration identity. Include the resource ID and any filters that distinguish its result.
 - `responseMode` changes the response and error shape.
 
 Keep secrets out of serialization keys, URL state, hydration payloads, and client-visible layers.
