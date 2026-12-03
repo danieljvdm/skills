@@ -35,7 +35,7 @@ export const updateProject = ApiClient.runtime.fn(
 
 Prefer `Client.mutation(group, endpoint)` with call-site `reactivityKeys` for a single request; wrap the client call in `runtime.fn` with `Reactivity.mutation(effect, keys)` when the key set depends on the input or the workflow spans several requests. Either way, keys invalidate only when the effect succeeds.
 
-Invalidation spans clients: every `AtomHttpApi.Service` built on the same runtime factory shares one `Reactivity` instance, so a mutation on one client invalidates query keys registered by another. A service given its own `Atom.context()` gets a separate `Reactivity` and cannot invalidate the rest — share one runtime factory across API services on purpose.
+Invalidation spans clients: clients using the default factory in the same registry share a `Reactivity` instance, so a mutation on one client invalidates query keys registered by another. A service given its own `Atom.context()` gets a separate `Reactivity` and cannot invalidate the rest — share one runtime factory across API services on purpose.
 
 ## Compose atoms through the fn context
 
@@ -123,7 +123,7 @@ const hint = AsyncResult.isSuccess(sendResult) && !sendResult.waiting ? "sent" :
 return <Composer hint={hint} onSubmit={(body) => send({ body })} />;
 ```
 
-The returned promise resolves with the success value and rejects with the squashed failure cause; use `mode: "promiseExit"` when the leaf needs the full `Exit`. Anything more than returning the promise — chaining a refresh, echo bookkeeping, sequencing a second mutation — belongs in the workflow atom.
+Promise mode resolves with the success value and rejects with the squashed failure cause. Use `mode: "promiseExit"` when the leaf needs the full `Exit`. Both observe the atom’s next settled result. Serialize overlapping submissions to the same atom when each caller needs the outcome of its own write. Anything more than returning the promise — chaining a refresh, echo bookkeeping, sequencing a second mutation — belongs in the workflow atom.
 
 ## Reinforce the boundary with a lint rule
 

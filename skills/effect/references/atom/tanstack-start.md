@@ -4,7 +4,7 @@ TanStack Start modules are isomorphic unless an explicit boundary says otherwise
 
 ## Client-only atom data
 
-Use this when identity, focus signals, or other dependencies require browser globals.
+Use this when identity or other dependencies require browser globals.
 
 1. Mount one `RegistryProvider` around the application subtree whose client navigations should share cache state.
 2. Put browser-dependent atom consumers behind `ClientOnly`.
@@ -26,26 +26,19 @@ export function Root() {
 }
 ```
 
-`Atom.windowFocusSignal`, `localStorage`, `window`, and `document` belong in this client-only branch.
+Read `localStorage`, `window`, and `document` inside browser-only execution. Route modules can still be imported on the server.
 
 ## SSR or loader-owned data
 
 Prefer TanStack loaders or server functions when they already own SSR data. Pass loader data into the client state graph or keep the query loader-owned; avoid maintaining two independent server caches for the same request.
 
-When atom SSR is intentional:
+When atoms own SSR data, create a registry per request and supply that request’s identity and layers there. Module-scoped client definitions can use the default registry-scoped factory. Give decoded queries deterministic `serializationKey` values and await the ones the page needs before calling `Hydration.dehydrate(registry)`. Only serialize values intended for the browser.
 
-- create the registry and request-specific runtime/layers per request;
-- give serializable queries deterministic `serializationKey` values;
-- mount or run only the intended serializable atoms on the server;
-- dehydrate only intended values;
-- create the browser registry once and hydrate matching atom identities before descendants read them;
-- use `HydrationBoundary` when the installed React adapter supports it.
+In the browser, keep one `RegistryProvider` and pass the server state to `<HydrationBoundary state={state}>` around the consumers. New identities hydrate during render and updates to existing ones apply after commit. With query-level `staleTime`, a fresh hydrated success satisfies the first read.
 
-Process-global registries or memo maps can leak request-specific authentication and server state across users. Verify request isolation with concurrent SSR tests.
+## Revalidate on focus
 
-## Focus is browser-only
-
-`Atom.windowFocusSignal` reads `window` and `document.visibilityState` when mounted. Keep focus-enabled consumers behind `ClientOnly`, or inject a no-op server signal and the browser signal on the client. `revalidateOnFocus: true` respects `staleTime`; `"always"` forces a request on each focus signal.
+In 4.2, `Atom.windowFocusSignal` returns zero on the server and listens for the document becoming visible in the browser. To enable focus refresh, pass both `focusSignal: Atom.windowFocusSignal` and `revalidateOnFocus` to `Atom.swr`. `revalidateOnFocus: true` respects `staleTime`. Use `"always"` to force a request on each focus signal.
 
 ## Separate API development
 
