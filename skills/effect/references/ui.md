@@ -1,10 +1,10 @@
 # Effect UI
 
-Effect 4.2 ships the component runtime in `effect/ui`, the DOM renderer in `effect/ui/html`, and accessible headless controls in `effect/ui/kit`. Enable TypeScript’s `strict` and `exactOptionalPropertyTypes` for component inference. The UI APIs have unstable status. The walkthrough illustrates the model. Use the installed `node_modules/effect/ai-docs/src/90_ui/01_basics/LLMS.md` for version-matched examples. [Interactive walkthrough](https://ui.effect.website/)
+Effect 4.2 ships the component runtime in `effect/ui`, the DOM renderer in `effect/ui/html`, and headless accessible controls in `effect/ui/kit` (unstable status). Enable TypeScript `strict` and `exactOptionalPropertyTypes` for component inference. See the [Interactive walkthrough](https://ui.effect.website/) for the model and `node_modules/effect/ai-docs/src/90_ui/01_basics/LLMS.md` for version-matched examples.
 
 ## Follow an interaction
 
-A view dispatches a message. The matching pure update handler changes the component’s model, emits an event to its parent, or returns a command for the runtime to execute. Declare the inputs and messages with schemas so the compiler checks the path from the DOM event to the handler.
+Views dispatch schema-declared messages; matching pure update handlers update the model, emit parent events, or return runtime commands so the compiler checks DOM event to handler paths.
 
 ```ts
 import { Effect, Layer, Schema } from "effect";
@@ -33,15 +33,19 @@ export const mountDetails = (root: HTMLElement) =>
   BrowserHost.mount(Details, {}, root).pipe(Layer.launch, Effect.runFork);
 ```
 
-For a save, have the handler issue a `Command.Service` with `$.run`. Its layer calls the domain service or typed HTTP client and maps its outcome to messages the component handles. Issue the command from an instance that will stay mounted until completion. Use a subscription for ongoing input such as window events, and a mount for work tied to a particular DOM node.
+- **Commands.** Issue writes via a `Command.Service` with `$.run` from a component that stays mounted until completion. Its layer calls the domain service or typed HTTP client and maps outcomes back to messages.
+- **Subscriptions and mounts.** Use a subscription for ongoing input (such as window events) and a mount for work tied to a specific DOM node.
 
 ## Choose the owner of each value
 
 | Value | Owner and access |
 | --- | --- |
-| An input controlled by the parent | Read the prop and emit a typed event when the user requests a change. |
-| A draft or expanded state | Store it in the component model. Descendants can use `shares` and `reads` when one component owns the value for a subtree. |
-| Data loaded from an API | Define a `Query.Service`, declare it in the component’s `queries` with arguments derived from props or model, and render its `AsyncResult` from `h.queries`. Use a shared `Query.Tag` in the query’s `tags` and a write command’s `invalidates` to refresh affected results. |
-| State already owned by an Effect Atom or used outside the UI tree | Expose it with `UiAtom.share`, or `UiAtom.family` for keyed state. Declare it in `reads` and issue its write command from `update`. Supply the same `AtomRegistry` to the host and any external readers or writers. |
+| Parent-controlled input | Read the prop; emit a typed event when the user requests a change. |
+| Draft or expanded state | Store in the component model; use `shares` and `reads` when one component owns state for a subtree. |
+| API-loaded data | Define a `Query.Service`, declare it in `queries` from props/model, and render `AsyncResult` from `h.queries`. Share a `Query.Tag` between query `tags` and write command `invalidates`. |
+| State owned by Effect Atom or used outside the UI tree | Expose via `UiAtom.share` (or `UiAtom.family` for keyed state), declare in `reads`, and issue writes from `update`. Supply the same `AtomRegistry` to the host and external readers/writers. |
 
-For SSR, render with the server host and adopt its DOM, models, and query results with `HtmlHydrate.hydrate` in the browser. Under the installed guide’s `90_ui` directory, see `04_data` for queries and writes, `05_state/60_sharing-atoms.ts` for the registry bridge, or `09_server` for request handling and hydration. For an existing test suite, `10_testing` shows how to drive an update with a Story, inspect a view with a Scene, or exercise the mounted tree with a Play.
+## SSR and installed references
+
+- **SSR.** Render with the server host and adopt DOM, models, and query results in the browser with `HtmlHydrate.hydrate`.
+- **Installed `90_ui` guides.** `04_data` (queries and writes), `05_state/60_sharing-atoms.ts` (registry bridge), `09_server` (request handling and hydration), and `10_testing` (Story for updates, Scene for views, Play for mounted trees).

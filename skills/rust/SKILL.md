@@ -10,9 +10,12 @@ metadata:
 
 # Rust
 
-Start with the affected crate's manifests, toolchain, features, nearby code, and repository commands. Preserve its minimum supported Rust version (MSRV), runtime, public contracts, and dependency policy. Resolve version-sensitive APIs against the locked dependency's source or versioned documentation; a compiler suggestion or latest documentation may exceed the supported toolchain.
+## Starting rules
 
-Name the ownership and failure boundaries before changing types. Borrow when the caller retains the value; take ownership when the callee stores, consumes, or transfers it. A clone can be the right contract. Diagnose the lifetime or sharing requirement before adding clones, reference counting, locks, or broader lifetime bounds to satisfy the compiler.
+- **Inspect the crate first**: Check manifests, toolchain, features, nearby code, and repository commands. Preserve MSRV, runtime, public contracts, and dependency policy. Verify version-sensitive APIs against locked crate source or versioned docs (compiler suggestions and latest docs can exceed the supported toolchain).
+- **Name boundaries before changing types**: Borrow when the caller retains ownership; take ownership when the callee stores, consumes, or transfers the value. A clone can be the right contract, but diagnose lifetime and sharing requirements before adding clones, refcounting, locks, or broader lifetime bounds just to appease the compiler.
+
+## Reference routing
 
 Read only the reference needed for the decision:
 
@@ -20,8 +23,10 @@ Read only the reference needed for the decision:
 - Error contracts, panics, unsafe abstractions, or FFI: [errors and safety](references/errors-and-safety.md).
 - Async tasks, shared state, cancellation, or shutdown: [async and resources](references/async-and-resources.md).
 - Cargo features, diagnostics, test selection, or crate configuration: [tooling](references/tooling.md).
-- Allocation, CPU, contention, future size, or an optimization claim: [performance](references/performance.md).
+- Allocation, CPU, contention, future size, or optimization claims: [performance](references/performance.md).
 
-Repository policy and the active testing, debugging, and performance workflows govern those activities. This skill supplies Rust-specific guidance; it does not require new tests, benchmarks, dependencies, or a replacement project layout for ordinary changes. Run the repository's required checks and the focused checks that establish the changed behavior. State which feature/target configuration was verified when that limits the result.
+## Scope and sources
 
-The references distill Apollo's Rust practices, [Microsoft's Pragmatic Rust Guidelines](https://microsoft.github.io/rust-guidelines/), and the [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/) into decisions for this stack. Use their linked chapters to resolve a deeper question, and the installed crate documentation for version-sensitive details. Upstream preferences about panic recovery, error representation, runtimes, allocators, or project layout are not blanket project requirements.
+- Repository policy and active testing, debugging, and performance workflows govern those activities; ordinary edits do not require new tests, benchmarks, dependencies, or project layout changes.
+- Run required repository checks plus focused checks for changed behavior, and state which feature and target configuration was verified when that limits the result.
+- References distill Apollo's Rust practices, [Microsoft's Pragmatic Rust Guidelines](https://microsoft.github.io/rust-guidelines/), and the [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/). Consult linked chapters for deeper questions and installed crate docs for version-sensitive details; upstream preferences on panic recovery, error shape, runtimes, allocators, or layout are not blanket project requirements.

@@ -1,132 +1,156 @@
 # Animation vocabulary
 
-Use the relevant category to identify the effect the user described. Lead with the best-matching term and a short explanation; offer alternatives when they distinguish plausible interpretations. A naming question needs only an answer.
+Match a user's description to the closest term below: lead with the best match and a brief explanation, and offer alternatives when multiple interpretations fit. A naming question needs only an answer.
 
-This glossary is a vocabulary aid, not an exhaustive authority. Explain an approximation or consult library documentation when a term is missing. For implementation choices, use [motion principles](principles.md).
+This is a vocabulary aid, not an exhaustive authority; explain approximations or check library docs when a term is missing. For implementation decisions, see [motion principles](principles.md).
 
-### Entrances & Exits — how elements appear and disappear
+## Entrances and exits
 
-- **Fade in / Fade out** — Element appears or disappears by changing opacity.
-- **Slide in** — Element enters by sliding in from off-screen (left, right, top, or bottom).
-- **Scale in** — Element grows from smaller to full size as it appears, often paired with a fade.
-- **Pop in** — Element appears with a slight overshoot, like it bounces into place.
-- **Reveal** — Content is uncovered gradually, often by animating a clip-path or mask.
-- **Enter / Exit** — The animation an element plays when it's added to or removed from the screen.
+How elements appear and disappear.
 
-### Sequencing & Timing — coordinating multiple elements or moments
+- **Fade in / Fade out**: Element appears or disappears by changing opacity.
+- **Slide in**: Element enters from off-screen (left, right, top, or bottom).
+- **Scale in**: Element grows from smaller to full size as it appears, often paired with a fade.
+- **Pop in**: Element appears with a slight overshoot, bouncing into place.
+- **Reveal**: Content uncovers gradually, typically by animating a `clip-path` or mask.
+- **Enter / Exit**: Animation played when an element mounts or unmounts.
 
-- **Keyframes** — Defined points in an animation (0%, 50%, 100%) that the browser fills the gaps between.
-- **Interpolation / Tween** — Generating all the in-between frames between a start and end value, so motion is continuous.
-- **Stagger** — Animate several items one after another with a small delay between each, creating a cascade.
-- **Orchestration** — Deliberately timing multiple animations so they feel like one coordinated motion.
-- **Delay** — Time before an animation starts.
-- **Duration** — How long an animation takes.
-- **Fill mode** — Whether an element keeps its first or last frame's styles before the animation starts or after it ends (e.g. forwards).
-- **Stepped animation** — An animation that is divided into discrete steps, like a countdown timer.
+## Sequencing and timing
 
-### Movement & Transforms — changing an element's position, size, or angle
+Coordinating multiple elements or moments.
 
-- **Translate** — Move an element along the X or Y axis.
-- **Scale** — Make an element bigger or smaller.
-- **Rotate** — Spin an element around a point.
-- **Skew** — Slant an element along the X or Y axis, shearing it out of its rectangular shape.
-- **3D tilt / Flip** — Rotate in 3D space (rotateX / rotateY) to add depth.
-- **Perspective** — How strong the 3D effect looks — a lower value exaggerates depth, like the viewer is closer.
-- **Transform origin** — The anchor point a scale or rotation grows or spins from.
-- **Origin-aware animation** — An element animates out of its trigger, like a popover growing from the button that opened it instead of from its own center which is the default in CSS.
+- **Keyframes**: Defined animation points (`0%`, `50%`, `100%`) whose gaps the browser fills.
+- **Interpolation / Tween**: Generating continuous in-between frames from a start value to an end value.
+- **Stagger**: Animating items one after another with a small delay between each to form a cascade.
+- **Orchestration**: Timing multiple animations so they feel like one coordinated motion.
+- **Delay**: Wait time before an animation starts.
+- **Duration**: Total time an animation runs.
+- **Fill mode**: Whether an element keeps its first or last frame's styles before starting or after ending (for example, `forwards`).
+- **Stepped animation**: Animation divided into discrete steps, like a countdown timer.
 
-### Transitions Between States — connecting one state, view, or element to another
+## Movement and transforms
 
-- **Crossfade** — One element fades out as another fades in, in the same spot.
-- **Continuity transition** — A change that keeps the user oriented by visually connecting before and after. For example, making the same rectangle bigger and smaller.
-- **Morph** — One shape smoothly turns into another shape, e.g. Dynamic Island.
-- **Shared element transition** — An element travels and transforms from one position into another, like a thumbnail expanding into a card.
-- **Layout animation** — When an element's size or position changes, it animates to the new spot instead of snapping.
-- **Accordion / Collapse** — A section smoothly expands and collapses its height to show or hide content.
-- **Direction-aware transition** — Content slides one way going forward and the opposite way going back, so navigation has a sense of direction.
+Changing an element's position, size, or angle.
 
-### Scroll — motion tied to scrolling or navigating between views
+- **Translate**: Move an element along the X or Y axis.
+- **Scale**: Resize an element larger or smaller.
+- **Rotate**: Spin an element around a point.
+- **Skew**: Slant an element along the X or Y axis, shearing its rectangular shape.
+- **3D tilt / Flip**: Rotate in 3D space (`rotateX` / `rotateY`) to add depth.
+- **Perspective**: Strength of the 3D effect; lower values exaggerate depth, as if the viewer is closer.
+- **Transform origin**: Anchor point a scale or rotation grows or spins from.
+- **Origin-aware animation**: Element animates out of its trigger (such as a popover growing from its button instead of CSS's default center).
 
-- **Scroll reveal** — Elements fade or slide into place as they enter the viewport.
-- **Scroll-driven animation** — An animation whose progress is tied directly to scroll position.
-- **Parallax** — Background and foreground move at different speeds while scrolling, creating depth.
-- **Page transition** — An animation that plays when navigating from one page or route to another.
-- **View transition** — The browser morphs between two states or pages, connecting shared elements.
+## Transitions between states
 
-### Feedback & Interaction — responding to the user's actions
+Connecting one state, view, or element to another.
 
-- **Hover effect** — Visual change when the cursor moves over an element.
-- **Press / Tap feedback** — A subtle scale-down when an element is clicked, so it feels physical.
-- **Hold to confirm** — A progress effect that fills up while the user holds a button.
-- **Drag** — Moving an element by grabbing it, often with momentum when released.
-- **Drag to reorder** — Dragging items in a list to rearrange them, while the others shift to make room.
-- **Swipe to dismiss** — Dragging an element off-screen to close it, like a drawer or toast.
-- **Rubber-banding** — Resistance and snap-back when you drag past a boundary (the iOS overscroll feel).
-- **Shake / Wiggle** — A quick side-to-side jitter signaling an error or rejected input.
-- **Ripple** — A circle expanding from the point of a tap, confirming the press.
+- **Crossfade**: One element fades out as another fades in at the same spot.
+- **Continuity transition**: Change that keeps users oriented by visually connecting before and after (for example, resizing the same rectangle).
+- **Morph**: One shape smoothly transforms into another (for example, Dynamic Island).
+- **Shared element transition**: Element travels and transforms from one position into another (such as a thumbnail expanding into a card).
+- **Layout animation**: Element animates smoothly to its new size or position instead of snapping.
+- **Accordion / Collapse**: Section smoothly expands or collapses its height to show or hide content.
+- **Direction-aware transition**: Content slides one way going forward and the opposite way going back to convey navigation direction.
 
-### Easing — how speed changes over an animation
+## Scroll
 
-- **Easing** — The rate at which an animation speeds up or slows down.
-- **Ease-out** — Starts fast, ends slow. The default for most UI and anything responding to the user.
-- **Ease-in** — Starts slow, ends fast. Usually avoided; can feel sluggish.
-- **Ease-in-out** — Slow, fast, slow. Good for elements already on screen moving from A to B.
-- **Linear** — Constant speed. Avoid for UI; reserve for spinners or marquees.
-- **Cubic-bezier** — A custom easing curve you define for precise control.
-- **Asymmetric easing** — A curve that accelerates and decelerates at different rates. Feels more alive than a symmetric one.
+Motion tied to scrolling or navigating between views.
 
-### Spring Animations — physics-based motion as an alternative to fixed-duration easing
+- **Scroll reveal**: Elements fade or slide into place upon entering the viewport.
+- **Scroll-driven animation**: Animation whose progress maps directly to scroll position.
+- **Parallax**: Background and foreground move at different speeds while scrolling to create depth.
+- **Page transition**: Animation played when navigating between pages or routes.
+- **View transition**: Browser morphs between two states or pages while connecting shared elements.
 
-- **Spring** — Motion driven by physics (tension, mass, damping) rather than a set duration.
-- **Stiffness / Tension** — How strongly the spring pulls toward its target. Higher feels snappier.
-- **Damping** — How quickly a spring settles. Lower damping means more bounce and oscillation.
-- **Mass** — How heavy the animated element feels. More mass makes it slower and more sluggish.
-- **Bounce** — A spring that overshoots and settles, adding playfulness.
-- **Perceptual duration** — How long a spring feels finished, even though it keeps micro-settling underneath.
-- **Momentum** — Motion that carries velocity, especially after a drag or interruption.
-- **Velocity** — How fast and in which direction an element is moving. A spring carries it into the next animation when interrupted, so a flicked element keeps its speed.
-- **Interruptible animation** — An animation that can be smoothly redirected mid-flight instead of finishing first.
+## Feedback and interaction
 
-### Looping & Ambient Motion — animations that run on their own
+Responding to user actions.
 
-- **Marquee** — Text or content that scrolls continuously in a loop.
-- **Loop** — An animation that repeats, a set number of times or infinitely.
-- **Alternate (yoyo)** — A loop that plays forward then reverses each iteration, instead of jumping back to the start.
-- **Orbit** — An element circling around another in a continuous path.
-- **Pulse** — A gentle repeating scale or opacity change to draw attention.
-- **Float** — A gentle, continuous up-and-down drift that makes a static element feel alive and weightless.
-- **Idle animation** — Subtle motion that plays while an element is just sitting there, waiting to be interacted with.
+- **Hover effect**: Visual change when the cursor moves over an element.
+- **Press / Tap feedback**: Subtle scale-down on press so a control feels physical.
+- **Hold to confirm**: Progress effect that fills while the user holds a button.
+- **Drag**: Moving an element by grabbing it, often with release momentum.
+- **Drag to reorder**: Dragging list items to rearrange them while siblings shift to make room.
+- **Swipe to dismiss**: Dragging an element (such as a drawer or toast) off-screen to close it.
+- **Rubber-banding**: Resistance and snap-back when dragging past a boundary (the iOS overscroll feel).
+- **Shake / Wiggle**: Quick side-to-side jitter signaling an error or rejected input.
+- **Ripple**: Circle expanding from the tap point to confirm a press.
 
-### Polish & Effects — the small touches that separate good from great
+## Easing
 
-- **Blur** — A blur filter used to soften an element or mask tiny imperfections.
-- **Clip-path** — Clipping an element to a shape, used for reveals, masks, and before/after sliders.
-- **Mask** — Hiding or revealing parts of an element using a shape or gradient — like clip-path, but with soft, fadeable edges.
-- **Before / after slider** — A draggable divider that wipes between two overlaid images to compare them.
-- **Line drawing** — An SVG path that draws itself in, like an invisible pen tracing it.
-- **Text morph** — Text that animates character by character when it changes, drawing attention to the new value.
-- **Skeleton / Shimmer** — A placeholder with a moving sheen shown while content loads.
-- **Number ticker** — Digits rolling or counting up to a value.
-- **Tabular numbers** — Fixed-width digits so numbers don't shift around as they change. Essential for tickers, timers, and counters.
-- **Typewriter** — Text appearing one character at a time, as if being typed.
+How speed changes across an animation.
 
-### Performance — what keeps motion smooth instead of stuttering
+- **Easing**: Rate at which an animation accelerates or decelerates.
+- **Ease-out**: Starts fast, ends slow; default for most UI and user-triggered motion.
+- **Ease-in**: Starts slow, ends fast; usually avoided because it feels sluggish.
+- **Ease-in-out**: Slow, fast, slow; fits elements already on screen moving from A to B.
+- **Linear**: Constant speed; avoid for UI transitions, reserve for spinners or marquees.
+- **Cubic-bezier**: Custom easing curve defined for precise timing control.
+- **Asymmetric easing**: Curve that accelerates and decelerates at different rates, feeling livelier than symmetric curves.
 
-- **Frame rate (FPS)** — Frames drawn per second. 60fps is the baseline for smooth motion; 120fps on newer displays.
-- **Jank** — Visible stutter when the browser drops frames because it can't keep up with the animation.
-- **Dropped frame** — A frame the browser missed its deadline to draw, causing a tiny hitch in motion.
-- **Compositing** — Letting the GPU move or fade an element on its own layer without redoing layout or paint.
-- **will-change** — A CSS hint that an element is about to animate, so the browser can promote it to its own layer ahead of time.
-- **Layout thrashing** — Animating properties like width, height, top, or left that force the browser to recalculate layout every frame, causing jank.
+## Spring animations
 
-### Principles to Know — concepts that guide when and how to animate
+Physics-based motion as an alternative to fixed-duration easing.
 
-- **Purposeful animation** — Motion should serve a function — orient, give feedback, show relationships — not just decorate.
-- **Anticipation** — A small wind-up in the opposite direction before a move, hinting at what's about to happen.
-- **Follow-through** — Parts of an element keep moving and settle slightly after the main motion stops, adding weight.
-- **Squash & stretch** — Deforming an element as it moves to convey weight, speed, and flexibility.
-- **Perceived performance** — The right animation makes an interface feel faster, even when it isn't.
-- **Frequency of use** — The more often a user sees an animation, the shorter and subtler it should be.
-- **Spatial consistency** — Animating so an element keeps its identity and position across states, so users never lose track of where things went.
-- **Hardware acceleration** — Animating transform and opacity lets the GPU keep motion smooth.
-- **Reduced motion** — Respecting the user's prefers-reduced-motion setting by toning down or removing motion.
+- **Spring**: Motion driven by physics (tension, mass, damping) rather than a fixed duration.
+- **Stiffness / Tension**: Pull strength toward the target; higher feels snappier.
+- **Damping**: How quickly a spring settles; lower damping increases bounce and oscillation.
+- **Mass**: Perceived weight of the element; higher mass feels slower and heavier.
+- **Bounce**: Spring overshoot and settle that adds playfulness.
+- **Perceptual duration**: How long a spring feels finished despite ongoing micro-settling.
+- **Momentum**: Motion carrying velocity, especially after a drag or interruption.
+- **Velocity**: Speed and direction of motion; carried into the next spring on interruption so flicked elements keep their speed.
+- **Interruptible animation**: Animation that redirects smoothly mid-flight instead of finishing first.
+
+## Looping and ambient motion
+
+Animations that run continuously on their own.
+
+- **Marquee**: Text or content scrolling continuously in a loop.
+- **Loop**: Animation repeating a fixed number of times or infinitely.
+- **Alternate (yoyo)**: Loop playing forward then backward each iteration instead of jumping to the start.
+- **Orbit**: Element circling another along a continuous path.
+- **Pulse**: Gentle repeating scale or opacity change to draw attention.
+- **Float**: Gentle, continuous up-and-down drift making a static element feel weightless.
+- **Idle animation**: Subtle motion running while an element waits for interaction.
+
+## Polish and effects
+
+Small visual touches that elevate motion.
+
+- **Blur**: Blur filter used to soften an element or hide minor imperfections.
+- **Clip-path**: Clipping an element to a shape for reveals, masks, and before/after sliders.
+- **Mask**: Hiding or revealing parts of an element with a shape or gradient (like `clip-path`, but with soft, fadeable edges).
+- **Before / after slider**: Draggable divider wiping between two overlaid images to compare them.
+- **Line drawing**: SVG path drawing itself in like an invisible pen tracing it.
+- **Text morph**: Text animating character by character on change to highlight the new value.
+- **Skeleton / Shimmer**: Placeholder with a moving sheen shown while content loads.
+- **Number ticker**: Digits rolling or counting up to a value.
+- **Tabular numbers**: Fixed-width digits preventing layout jitter in tickers, timers, and counters.
+- **Typewriter**: Text appearing one character at a time as if being typed.
+
+## Performance
+
+What keeps motion smooth instead of stuttering.
+
+- **Frame rate (FPS)**: Frames drawn per second (60fps baseline; 120fps on newer displays).
+- **Jank**: Visible stutter when dropped frames prevent smooth playback.
+- **Dropped frame**: Frame that missed its draw deadline, causing a visible hitch.
+- **Compositing**: Moving or fading an element on its own GPU layer without redoing layout or paint.
+- **will-change**: CSS hint letting the browser promote an animating element to its own layer ahead of time.
+- **Layout thrashing**: Animating layout properties (`width`, `height`, `top`, `left`) that force layout recalculation every frame, causing jank.
+
+## Principles to know
+
+Core concepts guiding when and how to animate.
+
+- **Purposeful animation**: Motion serves a function (orient, give feedback, show relationships) rather than purely decorating.
+- **Anticipation**: Small wind-up in the opposite direction before a move to telegraph what comes next.
+- **Follow-through**: Secondary parts keep moving and settle slightly after the main motion stops, adding weight.
+- **Squash & stretch**: Deforming a moving element to convey weight, speed, and flexibility.
+- **Perceived performance**: Well-timed motion makes an interface feel faster even when actual latency is unchanged.
+- **Frequency of use**: The more often users trigger an animation, the shorter and subtler it should be.
+- **Spatial consistency**: Preserving an element's identity and position across states so users never lose track of where things went.
+- **Hardware acceleration**: Animating `transform` and `opacity` so the GPU keeps motion smooth.
+- **Reduced motion**: Respecting `prefers-reduced-motion` by toning down or removing motion.
