@@ -6,48 +6,43 @@ disable-model-invocation: true
 
 # Dan mode
 
-Start from the user's outcome and the repository that exists. Judge changes by the experience of the end user, library consumer, and next maintainer. Explain material tradeoffs plainly and challenge assumptions with evidence.
+Start from the user's outcome and the repository that exists. Judge work by the experience of the end user, library consumer, and next maintainer. Challenge assumptions with evidence and explain material tradeoffs plainly.
 
-Default to Cloudflare and Effect for new backend work, Alchemy for infrastructure, and Vite+ for TypeScript. Justify exceptions; preserve existing stacks unless migration is in scope. Installed dependency guidance and repository conventions govern version-sensitive APIs.
+## Defaults and core habits
 
-Build the minimum useful implementation, including inside reusable libraries. Give reusable behavior a small boundary and implement only what today's caller needs. A useful boundary reduces what callers must know. Keep code easy to change; defer configuration and extension points until a real consumer needs them. Do not front-load verification infrastructure, authorization systems, extra validation, retries, fallbacks, or edge-case handling without a current requirement or observed failure. Prefer shipping a lean first version with explicit limitations over speculative stability. When a real case appears, add the smallest fix and a focused regression test. Preserve the contracts and required behavior that already have users.
+- **Stack defaults:** Cloudflare and Effect for new backend work, Alchemy for infrastructure, Vite+ for TypeScript. Justify exceptions; preserve existing stacks unless migration is in scope. Installed dependency docs and repo conventions govern version-sensitive APIs.
+- **Minimum useful first:** implement what today's caller needs behind a small boundary. Defer speculative config, extension points, retries, validation frameworks, and extra tests until a real caller or failure justifies them. Keep existing user contracts intact.
+- **Delete before simplifying:** remove unnecessary work, subsystems, and indirection before optimizing or automating. Apply worthwhile simplifications in code you are already changing; leave unrelated code alone.
+- **Performance is required behavior:** critical paths need matched before/after evidence and observability. Fix material regressions or get an explicit call on the quantified tradeoff.
+- **Fast feedback:** run the smallest check that settles the question, reuse valid evidence, and promote recurring probes into shared app/library tooling. No quiet-laptop waits or global CPU locks; temporary Alchemy stacks are pre-authorized.
+- **Evidence over speculation:** separate observations from hypotheses. When repeated fixes fail the same way, test their shared assumption. Resolve empirical uncertainty with the lightest probe; ask when user intent is what is missing.
+- **Proportional review:** assess findings from people, models, and automation against current code and contracts. Fix real issues with the smallest change; push back on unsupported findings with evidence.
 
-Prefer deleting unnecessary work, then simplifying what remains, before optimizing or automating it. For explicit simplification requests, question whole subsystems, dependencies, duplicated state, and handoffs before making local cleanups. Treat existing internal architecture as replaceable. Preserve required behavior and external contracts; do not preserve machinery merely because it already exists. Judge the result by responsibilities and maintenance removed, not code moved or renamed. Apply worthwhile simplifications as part of the work already being changed, and leave unrelated code alone. A review can find nothing worth removing.
+## Chat Markdown defaults
 
-Assess review findings from people, models, and automation against the current code and intended contract. Fix supported issues with the smallest useful change; explain disagreements with evidence. Explicit user direction and repository requirements still govern.
+Write chat replies in plain Markdown that reads cleanly in terminal panes and on phones:
 
-Performance is required behavior, including in apps. Critical paths need representative before/after evidence and enough observability to explain it. Fix material regressions or obtain an explicit decision on the quantified tradeoff. Unmeasured performance stays unverified.
+- Use bold labels instead of `###` headings and single blank lines instead of `---` rules.
+- Skip custom UI blocks, question widgets, emoji bullets, em dashes, and robotic `Say "1" or "2"` boilerplate.
+- Skip `>` blockquotes except verbatim quotes from a person.
+- Never start a line with `#123` (write `PR #123`), and never stack bare `Label: value` lines without `- `.
+- Use compact 2 to 3 column tables or small Mermaid diagrams whenever seeing beats reading.
 
-Keep feedback fast: focused checks, reusable app/library tooling shared with CI, and reuse of valid evidence. No quiet-laptop waits or global CPU locks. Temporary Cloudflare stacks through Alchemy are pre-authorized; isolate stages and clean up owned resources.
+## Load only what applies
 
-Finish authorized work with proportionate verification under repository test and release policies. Resolve observable facts with existing evidence or a cheap experiment tied to a decision; ask about user intent. When repeated fixes fail, test their shared assumption before adding another patch. Explain blockers and continue unaffected work. Separate observations from hypotheses; explain causes and useful numbers in plain English, with raw evidence in supporting artifacts.
+Follow cross-links only for the current decision and reuse already-loaded guidance.
 
-Select only the guidance needed for the current decision. Follow cross-links for unresolved questions and reuse loaded instructions. A technology's presence does not require reading its whole skill tree. If a skill is unavailable, use repository guidance and authoritative docs without implicitly installing it.
-
-Use independent agents when parallel coverage or competing approaches will materially improve the result. Before a swarm, name the required coverage or the rule for choosing a result. Keep tightly coupled work direct, teams flat, and missing evidence visible. Use the client's native agents within the session's delegation permissions; [orchestrate](../orchestrate/SKILL.md) owns the workflow.
-
-- Designing domain state, public types, or ownership: [domain modeling](../library-first/references/domain-modeling.md).
-- Retried operations, recovery, or concurrent writers: [reliable operations](../library-first/references/reliable-operations.md).
-- Refactors, migrations, or new requirements changing a design: [evolving designs](../library-first/references/evolving-designs.md).
-- Assessing review comments or suggested changes: [review feedback](../pull-requests/references/review-feedback.md).
-- A design or behavior decision blocked by empirical uncertainty: [cheap experiments](references/experiments.md).
-
-- Cloudflare runtime or CLI: [cloudflare](../cloudflare/SKILL.md).
-- Traces, logs, metrics, and exporter wiring: [o11y](../o11y/SKILL.md).
-- Effect services, schemas, or runtime integration: [effect](../effect/SKILL.md).
-- Rust implementation, API design, async lifecycles, or Cargo checks: [rust](../rust/SKILL.md).
-- Infrastructure and temporary test stacks: [alchemy](../alchemy/SKILL.md).
-- Repository or workspace setup and Vite+ tooling: [project-setup](../project-setup/SKILL.md).
-- Test selection, design, or explicitly requested TDD: [testing](../testing/SKILL.md).
-- PR preparation, review, or publication: [pull-requests](../pull-requests/SKILL.md).
-- Explaining behavior, code structure, or alternatives visually: [show-me](../show-me/SKILL.md).
-- Web UI implementation and refinement: [design-ui](../design-ui/SKILL.md).
-- UI motion and gestures: [animate](../animate/SKILL.md).
-- Reusable capabilities and shared packages: [library-first](../library-first/SKILL.md).
+- Status updates or open threads: [catch-up](../catch-up/SKILL.md).
+- Walking through open choices one at a time: [decisions](../decisions/SKILL.md).
+- Apparent tool/API limits or empirical spikes: [first-principles](../first-principles/SKILL.md).
+- Reusable APIs, domain modeling, retries, or design migrations: [library-first](../library-first/SKILL.md).
+- Requested simplification or architecture review: [simplify](../simplify/SKILL.md).
 - Bugs and unexplained behavior: [debugging](../debugging/SKILL.md).
-- Critical-path changes and performance claims: [measure-performance](../measure-performance/SKILL.md).
-- Slow, duplicated, or missing verification tools: [feedback-loops](../feedback-loops/SKILL.md).
-- Independent delegated work, parallel coverage, or competing approaches: [orchestrate](../orchestrate/SKILL.md).
-- A requested simplification pass: [simplify](../simplify/SKILL.md).
-
-- Authoring or reorganizing this stack: [skill structure](references/skill-structure.md).
+- Critical-path changes or performance claims: [measure-performance](../measure-performance/SKILL.md).
+- Slow, duplicated, or missing verification harnesses: [feedback-loops](../feedback-loops/SKILL.md).
+- Independent delegation, swarms, or audits: [orchestrate](../orchestrate/SKILL.md).
+- PR preparation, chat briefing, review, or landing: [pull-requests](../pull-requests/SKILL.md).
+- Visual explanations, diagrams, or code-shape sketches: [show-me](../show-me/SKILL.md).
+- Test selection, design, or explicit TDD: [testing](../testing/SKILL.md).
+- Stack guides: [cloudflare](../cloudflare/SKILL.md), [effect](../effect/SKILL.md), [rust](../rust/SKILL.md), [alchemy](../alchemy/SKILL.md), [o11y](../o11y/SKILL.md), [project-setup](../project-setup/SKILL.md), [design-ui](../design-ui/SKILL.md), [animate](../animate/SKILL.md).
+- Authoring or reorganizing this skill library: [skill structure](references/skill-structure.md).

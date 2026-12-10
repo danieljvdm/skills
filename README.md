@@ -2,15 +2,18 @@
 
 Dan's shared engineering skills for Codex, Claude Code, Cursor, Grok, OpenCode, and other clients that support Agent Skills. This repository is the source of truth; dotfiles and Dev Kit distribute pinned copies.
 
-Start with [dan-mode](skills/dan-mode/SKILL.md) for the personal working style: minimum useful implementations, reusable capabilities, fast feedback, and performance as required behavior. Cloudflare, Effect, Alchemy, and Vite+ are defaults with justified exceptions. These are personal preferences to review before adopting elsewhere.
+Start with [dan-mode](skills/dan-mode/SKILL.md) for the personal working style: minimum useful implementations, reusable capabilities, fast feedback, performance as required behavior, and plain-Markdown chat communication. Cloudflare, Effect, Alchemy, and Vite+ are defaults with justified exceptions. Review these personal preferences before adopting elsewhere.
 
 ## Skills
 
 | Skill | Purpose |
 | --- | --- |
-| [dan-mode](skills/dan-mode/SKILL.md) | Working preferences and progressive disclosure |
-| [library-first](skills/library-first/SKILL.md) | Reusable capabilities inside apps or standalone libraries |
-| [simplify](skills/simplify/SKILL.md) | Remove unnecessary machinery |
+| [dan-mode](skills/dan-mode/SKILL.md) | Working preferences, chat Markdown defaults, and skill routing |
+| [first-principles](skills/first-principles/SKILL.md) | Challenge apparent tool/API limits and run cheap empirical spikes |
+| [catch-up](skills/catch-up/SKILL.md) | Three-second plain-English status summaries without ledger exhaust |
+| [decisions](skills/decisions/SKILL.md) | Walk open decisions strictly one per message with visuals and a pick |
+| [library-first](skills/library-first/SKILL.md) | Reusable libraries, six API design lenses, reliable ops, and migrations |
+| [simplify](skills/simplify/SKILL.md) | Delete unnecessary concepts, state, indirection, and work |
 | [debugging](skills/debugging/SKILL.md) | Diagnose causes with focused evidence |
 | [measure-performance](skills/measure-performance/SKILL.md) | Protect critical paths and compare performance |
 | [feedback-loops](skills/feedback-loops/SKILL.md) | Reusable, fast development feedback |
@@ -21,11 +24,11 @@ Start with [dan-mode](skills/dan-mode/SKILL.md) for the personal working style: 
 | [alchemy](skills/alchemy/SKILL.md) | Infrastructure and temporary test resources |
 | [project-setup](skills/project-setup/SKILL.md) | Repository setup and Vite+ tooling |
 | [testing](skills/testing/SKILL.md) | Test selection and design |
-| [pull-requests](skills/pull-requests/SKILL.md) | PR preparation, evidence, review, and publication |
+| [pull-requests](skills/pull-requests/SKILL.md) | PR preparation, one-screen chat briefs, review, and publication |
 | [show-me](skills/show-me/SKILL.md) | Focused visual explanations, diagrams, and code-shape sketches |
 | [design-ui](skills/design-ui/SKILL.md) | UI implementation and refinement |
 | [animate](skills/animate/SKILL.md) | Motion and gestures |
-| [orchestrate](skills/orchestrate/SKILL.md) | Independent delegation and model selection |
+| [orchestrate](skills/orchestrate/SKILL.md) | Independent delegation, swarms, audits, and model selection |
 | [scrawl](skills/scrawl/SKILL.md) | Read screen captures, transcripts, clicks, and drawings from Scrawl |
 
 ## Use
@@ -46,7 +49,7 @@ Pushes to `main` that change skills run the [Dev Kit update workflow](.github/wo
 
 The workflow requires Dev Kit's shared-source integration and `catalog refresh --source` support on its `main` branch. Configure `APP_CLIENT_ID` and `APP_PRIVATE_KEY` in this repository for the existing GitHub App installed on `danieljvdm/dev-kit`, with contents and pull-request write access. The key stays in GitHub Actions secrets; no personal access token or runtime service is required.
 
-### Scrawl upstream
+## Scrawl upstream
 
 [Scrawl](https://github.com/kitlangton/scrawl/tree/main/skills/scrawl) is vendored from Kit Langton's repository with its MIT license. The [daily update workflow](.github/workflows/update-scrawl.yml) checks upstream `main` at 10:23 UTC, validates the skills, and commits changed Scrawl content directly to this repository's `main`. GitHub may delay scheduled runs. It uses GitHub's built-in workflow token and explicitly dispatches the existing Dev Kit update workflow after a change, since token-authored pushes do not trigger push workflows. Run the Scrawl workflow manually to check immediately.
 
@@ -62,4 +65,4 @@ uv run --with pyyaml python scripts/validate.py
 
 To check selected installed copies and their relative links, use `uv run --with pyyaml python scripts/validate.py --skills-dir /path/to/repo/.agents/skills effect cloudflare`. This checks the named skills without imposing this repository's metadata policy on unrelated third-party skills.
 
-The [principles record](docs/principles.md) explains selected ideas and adaptations from Poteto mode. Skill-specific notices retain upstream authors and licenses; original material uses the root MIT license.
+The [principles record](docs/principles.md) explains selected ideas and adaptations from Poteto mode and Kit Langton's public skills. Skill-specific notices retain upstream authors and licenses; original material uses the root MIT license.

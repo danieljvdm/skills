@@ -1,11 +1,10 @@
 # Implement motion
 
-Identify the state transition, trigger, and purpose. Inspect the component's current motion and tokens before changing it. Reuse the library already in use; a simple hover, press, or fade often needs only a CSS transition.
+1. Identify the state transition, trigger, and purpose, then inspect existing component motion and tokens. Reuse the installed library; simple hovers, presses, and fades usually need only CSS transitions.
+2. Consult [principles](principles.md) for timing, properties, and reduced motion, and [gestures](gestures.md) for direct manipulation.
+3. Keep controls usable throughout transitions, with accurate focus and pointer behavior on entering and exiting content. Rapid toggles and repeated notifications must continue from their current visible state instead of jumping to a stale endpoint.
+4. Verify at normal speed, under repeated or interrupted input, and with reduced motion; use slow playback to inspect suspected jumps, and test gestures on the target input device when available. Run required repository checks and follow its testing policy.
 
-For timing, properties, and reduced motion, consult [principles](principles.md). For direct manipulation, consult [gestures](gestures.md).
+## When a plan is requested
 
-Keep controls usable during transitions. Entering and exiting content must have correct focus and pointer behavior. A rapid toggle or repeated notification should continue from its visible state instead of jumping to an old endpoint.
-
-Exercise the real interaction at normal speed, with repeated or interrupted input, and with reduced motion. Use slow playback to inspect a suspected jump. For gestures, verify on the relevant input device when available. Run the repository's required checks; follow its policy for committed tests.
-
-If the user requests a plan instead, give the affected files, intended behavior, relevant constraints, and how to verify it. Include exact values when settled, or the decision the implementer still needs to make. Adapt detail to the task and executor. Store plans where repository policy permits.
+Provide affected files, intended behavior, constraints, and verification steps. Include settled exact values or the open decisions the implementer must resolve, adapting detail to the task and storing plans where repository policy permits.

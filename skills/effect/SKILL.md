@@ -9,19 +9,23 @@ metadata:
 
 # Effect development
 
-Read the repository's `node_modules/effect/AGENTS.md` completely before writing or evaluating Effect code, then follow its relevant links. Installed declarations and repository policy own version-sensitive APIs and verification commands.
+Read the repository's `node_modules/effect/AGENTS.md` completely before writing or evaluating Effect code, then follow its relevant links. Installed declarations own version-sensitive APIs; examples below target Effect 4.2.0.
 
-The examples target Effect 4.2.0. For client work, identify what renders the affected screen from its imports and entrypoint. Follow the guide for that host.
+## Choose a reference
 
-- For React components using `@effect/atom-react`, see [Effect Atom](references/atom/index.md).
-- For `effect/ui` components, queries, commands, Atom interop, or browser hydration, see [Effect UI](references/ui.md).
+For client work, check imports and the entrypoint to identify the host before choosing a guide.
+
+- React components using `@effect/atom-react`: [Effect Atom](references/atom/index.md).
+- `effect/ui` components, queries, commands, Atom interop, or browser hydration: [Effect UI](references/ui.md).
 - HTTP contracts, handlers, middleware, or server runtimes: [HTTP APIs](references/api/index.md).
 - Scripts, CI automation, or command-line applications: [CLIs](references/cli/index.md).
 - Error propagation, recovery, reporting, or cleanup failures: [error handling](references/errors.md).
-- Trace/log instrumentation and OTLP export: [observability](../o11y/SKILL.md), then the shared [Effect OTLP snippets](../o11y/references/effect-otlp.md).
-- A requested architecture review or service-boundary refactor: [architecture](references/architecture/index.md).
-- Adding Effect dependencies or its agent guidance: [setup](references/setup.md).
+- Trace/log instrumentation and OTLP export: [observability](../o11y/SKILL.md) and [Effect OTLP snippets](../o11y/references/effect-otlp.md).
+- Requested architecture review or service-boundary refactor: [architecture](references/architecture/index.md).
+- Adding Effect dependencies or agent guidance: [setup](references/setup.md).
 
-Preserve the requested scope and build the minimum current behavior. Use Effect's existing primitives; a service boundary does not justify extra policy layers, recovery machinery, or configuration for hypothetical uses. Treat the references as guidance for a needed boundary, not a checklist of features to implement. A component edit does not require a server rewrite or architecture audit. Follow repository policy for committed tests; changes to an atom, endpoint, or script do not by themselves justify a new test.
+## Scope rules
 
-For reusable contracts, use [library-first](../library-first/SKILL.md). For critical-path changes or performance claims, use [measure-performance](../measure-performance/SKILL.md). Reuse instructions already loaded and read only the relevant references.
+- **Build minimum behavior.** Use Effect's existing primitives; do not add policy layers, recovery machinery, or configuration for hypothetical uses.
+- **Treat references as boundary guides, not checklists.** A component edit does not justify a server rewrite, architecture audit, or new committed test.
+- **Cross-cutting work.** Use [library-first](../library-first/SKILL.md) for reusable contracts and [measure-performance](../measure-performance/SKILL.md) for critical-path changes or performance claims.

@@ -1,11 +1,17 @@
 # Writing this stack
 
-Keep each skill's entrypoint focused on its purpose, essential constraints, and decisions that select further guidance. Put task-specific procedures, examples, and tool details in references with concrete read conditions. A short, coherent workflow can stay in one file.
+An instruction earns its place by changing a decision or preventing a recurring mistake. State what to do directly; keep a negative rule only when agents actually keep hitting that trap.
 
-Give shared topics one owner and link to it from related skills. Follow links only to answer the current question, and do not reload guidance already in context. Avoid universal prerequisite chains, mandatory reading of whole reference trees, and files that only forward to another file.
+## Structure and disclosure
 
-Keep authorization boundaries, critical quality gates, and stopping conditions visible in the relevant entrypoint. Progressive disclosure must not hide rules that govern whether work can proceed or be called complete.
+- **Single owner per rule:** give each shared topic one home and link to it instead of restating it across sibling skills.
+- **Short workflows stay in one file:** split out a reference only when it is substantial and conditional. Avoid 8-line forwarding files or mandatory reference trees.
+- **Keep gates visible in the entrypoint:** authorization boundaries, stopping conditions, and invocation policy belong in `SKILL.md`, never hidden behind a link.
+- **Encode mechanical rules in tooling:** prefer a type, schema, lint rule, or shared check over repeated prose warnings. Keep skills for judgment automation cannot express.
 
-An instruction earns its place by changing a decision or making recurring work more reliable. For recurring mechanical errors, prefer an appropriate type, schema, lint, or shared check; keep concise guidance for the judgment that automation cannot express. Keep review provenance separate from runtime instructions, and record meaningful adaptations when borrowing policy.
+## Expressive style
 
-Write normal paragraphs and list items without manual line wrapping. Preserve code formatting. Do not require agents to recite principle names, produce process documents, or create tools for every small task.
+- **Show, do not hedge:** prefer a 1-line falsifiable test, a `Done when` gate, or a short Before/After contrast over a 100-word paragraph of caveats.
+- **Clean Markdown:** write normal paragraphs without manual line wrapping. Use `#` / `##` headings and bold lead-ins instead of `###` sprawl. Avoid `---` horizontal rules in bodies, `>` blockquotes, emoji bullets, and em dashes.
+- **Separate provenance from runtime instructions:** record upstream adaptations in `NOTICE` and `docs/principles.md`, not as defensive disclaimers inside `SKILL.md`.
+- **No ceremony:** never require agents to recite principle names, write process memos for small tasks, or invent tooling on demand.

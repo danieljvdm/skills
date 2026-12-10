@@ -1,11 +1,7 @@
 # Gesture continuity
 
-During direct manipulation, track the pointer from the original grab offset. Use pointer capture where appropriate, distinguish the active pointer, and handle cancellation as well as release. Preserve the platform's scrolling and keyboard alternatives.
-
-Separate the input-following phase from the settling phase. On release, carry the measured velocity into the library's spring or momentum model. On an interruption, retarget from the current visible position and velocity. Verify the library's units; do not copy a velocity threshold without its units and sampling assumptions.
-
-Use distance and velocity together for dismissal or snapping, tuned to the surface size and expected gesture. A short fast flick and a long slow drag may both be intentional. Apply resistance near boundaries when it clarifies the limit, while keeping ordinary movement one-to-one.
-
-Exercise fast reversals, slow drags, release near a threshold, cancellation, multiple pointers, and reduced motion when relevant to the changed behavior. Use the target device to judge touch feel; state when only mouse behavior was verified. Favor existing platform or library gesture handling over recreating it.
-
-Use spatially coherent paths and origins. Directional hints should point toward the action they teach. Add sound or haptics only when useful and supported by the target platform. Apple's [motion guidance](https://developer.apple.com/design/human-interface-guidelines/motion) provides the platform rationale.
+- **Pointer tracking**: Track direct manipulation from the original grab offset. Use pointer capture where appropriate, isolate the active pointer, handle cancellation alongside release, and preserve platform scrolling and keyboard alternatives.
+- **Velocity and interruption**: Separate the input-following phase from settling. Carry measured release velocity into the library's spring or momentum model, and retarget interruptions from the current visible position and velocity. Check library units and sampling assumptions before copying any velocity threshold.
+- **Thresholds and resistance**: Combine distance and velocity for dismissal or snapping, tuned to surface size and gesture intent (both a short fast flick and a long slow drag can be intentional). Apply resistance near boundaries to clarify limits while keeping normal travel 1:1.
+- **Spatial coherence**: Match paths, origins, and directional hints to the action they teach. Add sound or haptics only when helpful and supported by the platform. See Apple's [motion guidance](https://developer.apple.com/design/human-interface-guidelines/motion) for platform rationale.
+- **Verification**: Prefer platform or library gesture primitives over custom reimplementations. Test fast reversals, slow drags, near-threshold releases, cancellations, multiple pointers, and reduced motion. Judge touch feel on the target device and note when only mouse input was verified.
